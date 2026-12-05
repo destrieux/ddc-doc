@@ -124,6 +124,8 @@ nav:
 
     - Rapports d'activité: 'GuideUser/rapports.md'
 
+    - Prévision du nombre de décès: 'GuideUser/prevision.md'
+
     - Gestion des documents:
       - 'Documents disponibles': 'GuideUser/documents/docsdispo.md'
       - 'Modifier un modèle de Documents': 'GuideUser/documents/docsmodif.md'
