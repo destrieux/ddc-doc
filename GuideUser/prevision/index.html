@@ -1340,6 +1340,13 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#choix-de-la-periode-de-mesure" class="md-nav__link">
+    Choix de la période de mesure
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#projection" class="md-nav__link">
     Projection
   </a>
@@ -1579,6 +1586,13 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#choix-de-la-periode-de-mesure" class="md-nav__link">
+    Choix de la période de mesure
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#projection" class="md-nav__link">
     Projection
   </a>
@@ -1649,6 +1663,14 @@
 <ol>
 <li>Saisir l'<strong>objectif</strong> : le nombre de corps reçus visé par an.</li>
 <li>Saisir éventuellement l'<strong>année à partir de laquelle l'objectif doit être tenu</strong>. Par défaut, c'est l'année en cours + 2. Les inscriptions d'une année ne produisent leurs décès que progressivement : un objectif trop proche peut demander un nombre d'inscriptions irréaliste.</li>
+<li>
+<p>Choisir éventuellement la <strong>période de mesure</strong> : le nombre d'années complètes sur lesquelles les probabilités sont mesurées. Elle vaut 8 ans par défaut et doit être comprise entre 4 et 30 ans.</p>
+</li>
+<li>
+<p>Une période courte suit mieux l'évolution récente, mais repose sur moins de cas, et une vague d'annulations y pèse davantage.</p>
+</li>
+<li>Une période longue est plus stable, mais mêle des conditions plus anciennes. Elle peut aussi remonter à des années où le sexe n'était pas encore renseigné pour les décès, ce qui atténue l'écart entre hommes et femmes.</li>
+<li>Si les résultats changent beaucoup selon la période, c'est le signe que les conditions évoluent. Comparer le test du modèle d'une période à l'autre aide à choisir.</li>
 <li>Cliquer sur <strong>Recalculer</strong>.</li>
 </ol>
 <p>Ces réglages peuvent aussi être passés dans l'adresse : <code>cible</code>, <code>debut_cible</code>, <code>annees_calage</code> (8 par défaut), <code>annee_ref</code> (dernière année complète) et <code>lissage</code> (0,2 par défaut).</p>
@@ -1743,6 +1765,41 @@ il vaut mieux le consulter de nouveau chaque année.</p>
 </ul>
 <p>Ces probabilités sont mesurées dans la base elle-même, et non tirées de tables de mortalité nationales. Elles intègrent donc déjà les perdus de vue, les refus et les décès loin du centre.</p>
 <p>Le taux propre à un sexe n'est utilisé que si le profil compte au moins 300 années d'exposition. Sinon, on prend le taux femmes et hommes confondus.</p>
+<h3 id="choix-de-la-periode-de-mesure">Choix de la période de mesure<a class="headerlink" href="#choix-de-la-periode-de-mesure" title="Permanent link">&para;</a></h3>
+<p>La période de mesure est le nombre d'années complètes, juste avant l'année en cours, sur lesquelles les probabilités sont mesurées. Elle vaut <strong>8 ans par défaut</strong>.</p>
+<p><strong>Pourquoi 8 ans.</strong> Cette valeur ne vient pas d'un calcul d'optimisation. Elle a été fixée pour la première base étudiée, où le sexe n'était renseigné sur les dossiers des personnes décédées qu'à partir d'une certaine année. Avant cette date, les corps reçus n'ont presque jamais de sexe, alors que les inscrits encore vivants en ont un. Une période qui remonte trop loin compterait donc des hommes et des femmes « exposés » mais presque jamais « reçus », et sous-estimerait leurs probabilités. La période a été limitée aux années où le sexe est fiable, ce qui donnait 8 ans. Cette durée offre aussi assez de corps reçus pour mesurer des taux par âge, sexe et ancienneté, et se coupe en deux moitiés pour le test.</p>
+<p>Ce chiffre dépend donc de l'historique de saisie de chaque base. Il est à revoir pour chaque labo.</p>
+<p><strong>Ce que change la durée.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Période</th>
+<th>Avantages</th>
+<th>Inconvénients</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Courte (4 à 6 ans)</td>
+<td>Suit les conditions récentes : âge des inscrits, annulations, part des corps reçus</td>
+<td>Moins de cas, résultats plus irréguliers ; une vague d'annulations y pèse lourd</td>
+</tr>
+<tr>
+<td>Longue (10 ans et plus)</td>
+<td>Plus de cas, résultats plus stables</td>
+<td>Mêle des conditions anciennes ; peut remonter à des années où les données étaient moins complètes</td>
+</tr>
+</tbody>
+</table>
+<p>Le modèle répartit les dossiers sans sexe entre hommes et femmes selon la proportion observée. Une période qui remonte avant l'année où le sexe a commencé à être renseigné ne fausse donc pas le total, mais elle atténue l'écart entre hommes et femmes.</p>
+<p><strong>Comment choisir.</strong></p>
+<ol>
+<li>Repérer l'année à partir de laquelle le sexe, l'année de décès et l'année d'annulation sont renseignés de façon fiable. Éviter de faire commencer la période avant.</li>
+<li>Vérifier qu'aucune vague d'annulations, comme un nettoyage administratif du fichier, ne domine la période. Sinon, l'allonger pour en diluer l'effet.</li>
+<li>Comparer le rythme durable et le test du modèle pour deux ou trois durées. Si les résultats sont proches, la durée par défaut convient. S'ils divergent nettement, les conditions évoluent : il faut privilégier une période récente et refaire la prévision plus souvent.</li>
+<li>Ne pas choisir la durée uniquement parce qu'elle donne le meilleur test. Avec quelques années à prédire, ce choix risque de retenir la période la plus chanceuse plutôt que la plus représentative.</li>
+</ol>
+<p>Avec le temps, le choix devient plus facile : la période de 8 ans glisse d'un an chaque année, et finit par ne plus couvrir que des années aux données complètes.</p>
 <h3 id="projection">Projection<a class="headerlink" href="#projection" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Inscrits actuels.</strong> On part des inscrits actifs au 1er janvier de l'année en cours. Chaque année, chacun est reçu au labo ou sort selon les probabilités de son profil. Les autres gagnent un an d'ancienneté. Un dossier quitte la file active à 110 ans.</li>
