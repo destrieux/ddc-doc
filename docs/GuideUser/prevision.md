@@ -26,7 +26,12 @@ Les donateurs d'autres centres présents dans la base sont ceux dont le corps a 
 
 1. Saisir l'**objectif** : le nombre de corps reçus visé par an.
 2. Saisir éventuellement l'**année à partir de laquelle l'objectif doit être tenu**. Par défaut, c'est l'année en cours + 2. Les inscriptions d'une année ne produisent leurs décès que progressivement : un objectif trop proche peut demander un nombre d'inscriptions irréaliste.
-3. Cliquer sur **Recalculer**.
+3. Choisir éventuellement la **période de mesure** : le nombre d'années complètes sur lesquelles les probabilités sont mesurées. Elle vaut 8 ans par défaut et doit être comprise entre 4 et 30 ans.
+   
+   * Une période courte suit mieux l'évolution récente, mais repose sur moins de cas, et une vague d'annulations y pèse davantage.
+   * Une période longue est plus stable, mais mêle des conditions plus anciennes. Elle peut aussi remonter à des années où le sexe n'était pas encore renseigné pour les décès, ce qui atténue l'écart entre hommes et femmes.
+   * Si les résultats changent beaucoup selon la période, c'est le signe que les conditions évoluent. Comparer le test du modèle d'une période à l'autre aide à choisir.
+4. Cliquer sur **Recalculer**.
 
 Ces réglages peuvent aussi être passés dans l'adresse : `cible`, `debut_cible`, `annees_calage` (8 par défaut), `annee_ref` (dernière année complète) et `lissage` (0,2 par défaut).
 
@@ -111,6 +116,33 @@ Une **année d'exposition** correspond à une personne restée inscrite et activ
 Ces probabilités sont mesurées dans la base elle-même, et non tirées de tables de mortalité nationales. Elles intègrent donc déjà les perdus de vue, les refus et les décès loin du centre.
 
 Le taux propre à un sexe n'est utilisé que si le profil compte au moins 300 années d'exposition. Sinon, on prend le taux femmes et hommes confondus.
+
+### Choix de la période de mesure
+
+La période de mesure est le nombre d'années complètes, juste avant l'année en cours, sur lesquelles les probabilités sont mesurées. Elle vaut **8 ans par défaut**.
+
+**Pourquoi 8 ans.** Cette valeur ne vient pas d'un calcul d'optimisation. Elle a été fixée pour la première base étudiée, où le sexe n'était renseigné sur les dossiers des personnes décédées qu'à partir d'une certaine année. Avant cette date, les corps reçus n'ont presque jamais de sexe, alors que les inscrits encore vivants en ont un. Une période qui remonte trop loin compterait donc des hommes et des femmes « exposés » mais presque jamais « reçus », et sous-estimerait leurs probabilités. La période a été limitée aux années où le sexe est fiable, ce qui donnait 8 ans. Cette durée offre aussi assez de corps reçus pour mesurer des taux par âge, sexe et ancienneté, et se coupe en deux moitiés pour le test.
+
+Ce chiffre dépend donc de l'historique de saisie de chaque base. Il est à revoir pour chaque labo.
+
+**Ce que change la durée.**
+
+| Période | Avantages | Inconvénients |
+|---|---|---|
+| Courte (4 à 6 ans) | Suit les conditions récentes : âge des inscrits, annulations, part des corps reçus | Moins de cas, résultats plus irréguliers ; une vague d'annulations y pèse lourd |
+| Longue (10 ans et plus) | Plus de cas, résultats plus stables | Mêle des conditions anciennes ; peut remonter à des années où les données étaient moins complètes |
+
+Le modèle répartit les dossiers sans sexe entre hommes et femmes selon la proportion observée. Une période qui remonte avant l'année où le sexe a commencé à être renseigné ne fausse donc pas le total, mais elle atténue l'écart entre hommes et femmes.
+
+**Comment choisir.**
+
+1. Repérer l'année à partir de laquelle le sexe, l'année de décès et l'année d'annulation sont renseignés de façon fiable. Éviter de faire commencer la période avant.
+2. Vérifier qu'aucune vague d'annulations, comme un nettoyage administratif du fichier, ne domine la période. Sinon, l'allonger pour en diluer l'effet.
+3. Comparer le rythme durable et le test du modèle pour deux ou trois durées. Si les résultats sont proches, la durée par défaut convient. S'ils divergent nettement, les conditions évoluent : il faut privilégier une période récente et refaire la prévision plus souvent.
+4. Ne pas choisir la durée uniquement parce qu'elle donne le meilleur test. Avec quelques années à prédire, ce choix risque de retenir la période la plus chanceuse plutôt que la plus représentative.
+
+Avec le temps, le choix devient plus facile : la période de 8 ans glisse d'un an chaque année, et finit par ne plus couvrir que des années aux données complètes.
+
 
 ### Projection
 
