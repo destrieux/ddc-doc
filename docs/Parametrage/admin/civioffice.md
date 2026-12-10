@@ -9,14 +9,14 @@ Pour paramétrer CiviOffice : **CiviOffice > CiviOffice settings**, modifiez :
 Configurez un **Local Folder** accessible par les utilisateurs. <br>
 L'idéal est d'avoir un point de montage, par exemple *smb*, accessible par le serveur CiviCRM et par les utilisateurs appelés à modifier les modèles. 
 * **CiviOffice Document Renderers (Converters) : Add Local Universal Converter**
-    * *Nom* : unoconv <br>
-    * *Path to the unoconv executable* : le chemin vers *unoconv*, que vous pouvez récupérer par ```which unoconv``` <br>
-    unoconv doit avoir été [installé préalablement](../../GuideAdmin/civicrm/cv.md) <br>
+    * *Nom* : unoconv-civi (unoconv pour les versions historiques) <br>
+    * *Path to the unoconv executable* : le chemin vers *unoconv-civi*, que vous pouvez récupérer par ```which unoconv-civi (which unoconv pour les versions historiques)``` <br>
+    unoconv-civi doit avoir été [installé préalablement](../../GuideAdmin/civicrm/cv.md) <br>
     * *Path to a lock file* : le chemin du ficher de lock
     > Attention ce fichier doit exister et être modifiable par l'utilisateur *www-data***
-    ```touch /var/www/unoconv.lock```<br>
-    ```chown www-data:www-data /var/www/unoconv.lock```<br>
-    * *Temporary directory* : répertoire temporaire, par ex. /tmp
+    ```touch /var/lib/civioffice-home/unoconv.lock```<br>
+    ```chown www-data:www-data /var/lib/civioffice-home/unoconv.lock```<br>
+    * *Temporary directory* : répertoire temporaire, par ex. /var/lib/civioffice-home/
     * *Use PHPWord macros for token replacement* : à cocher
     > Si tout va bien Ready to use passe à *oui*
 

@@ -1,14 +1,40 @@
 # Installer unoconv, les codes-barres, cv et cli
-## Unoconv
-Unoconv est un convertisseur qui génère des pdf à partir de documents Word; il est utilisé par l'extension CiviOffice qui génère les documents depuis la base. <br>
-### Si vous utilisez une version debian <13 (Trixie)
+## Script de conversion des docx en pdf
+Historiquement cette tâche était dévolue à Unoconv lancé par l'extension CiviOffice et libreoffice. <br>
+Unoconv n'est plus maintenu et n'est plus compatible avec les versions récentes de LibreOffice. 
+<br>Il est remplacé par un script bash, **unoconv-civi**, contenu dans le repertoire bin de l'application don du corps, qui ne nécéssite pas le paquet python-packaging.
+
+### Installation de unoconv-civi
+
+    sudo -s
+    cp wp-content/uploads/civicrm/ext/don_corps/bin/unoconv-civi /usr/local/bin/unoconv-civi
+    sudo sed -i 's/\r$//' /usr/local/bin/unoconv-civi
+    sudo chmod 755 /usr/local/bin/unoconv-civi
+
+la commande sed supprime d'éventuels fins de ligne Windows qui apparaissent si le script transite par un PC.
+
+    sudo mkdir -p /var/lib/civioffice-home
+    sudo chown www-data:www-data /var/lib/civioffice-home
+
+Cette étape crée un répertoire de travail pour civioffice, utilisable par l'utilisateur www-data. dans le cas contraire Open Office ne fonctoinne pas.
+
+Pour tester, tapez ```unoconv-civi``` qui retourne le message suivant : <br>
+```aucun fichier en entrée```<br>
+
+Pour vérifier si la conversion se passe bien : 
+
+    sudo -u www-data touch /tmp/test.txt
+    sudo -u www-data /usr/local/bin/unoconv-civi -f pdf -o /tmp /tmp/test.txt; echo "code: $?"
+    ls -l /tmp/test.pdf
+
+### Historique : Si vous utilisez une version debian <13 (Trixie)
 Unoconv est disponible sous forme de paquet et installe LibreOffice. Il a besoin du paquet python packaging pour fonctionner
 
     apt-get update 
     apt-install python3-packaging
     apt-get install unoconv 
 
-### Si vous utilisez une version debian > 12 (Bookworm)
+### Historique : Si vous utilisez une version debian > 12 (Bookworm)
 Unoconv n'est plus maintenu dans Trixie (13) et va etre remplacé par unoserver, pas encore utilisé par CiviOffice. Vous devez donc l'installer séparément.  <br>
 
 Il a besoin de LibreOffice et de python-packaging.  <br>
