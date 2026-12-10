@@ -351,23 +351,30 @@
     <ul class="md-nav__list" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unoconv" class="md-nav__link">
-    Unoconv
+  <a href="#script-de-conversion-des-docx-en-pdf" class="md-nav__link">
+    Script de conversion des docx en pdf
   </a>
   
     <nav class="md-nav">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#si-vous-utilisez-une-version-debian-13-trixie" class="md-nav__link">
-    Si vous utilisez une version debian &lt;13 (Trixie)
+  <a href="#installation-de-unoconv-civi" class="md-nav__link">
+    Installation de unoconv-civi
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#si-vous-utilisez-une-version-debian-12-bookworm" class="md-nav__link">
-    Si vous utilisez une version debian &gt; 12 (Bookworm)
+  <a href="#historique-si-vous-utilisez-une-version-debian-13-trixie" class="md-nav__link">
+    Historique : Si vous utilisez une version debian &lt;13 (Trixie)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#historique-si-vous-utilisez-une-version-debian-12-bookworm" class="md-nav__link">
+    Historique : Si vous utilisez une version debian &gt; 12 (Bookworm)
   </a>
   
 </li>
@@ -1523,23 +1530,30 @@
     <ul class="md-nav__list" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unoconv" class="md-nav__link">
-    Unoconv
+  <a href="#script-de-conversion-des-docx-en-pdf" class="md-nav__link">
+    Script de conversion des docx en pdf
   </a>
   
     <nav class="md-nav">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#si-vous-utilisez-une-version-debian-13-trixie" class="md-nav__link">
-    Si vous utilisez une version debian &lt;13 (Trixie)
+  <a href="#installation-de-unoconv-civi" class="md-nav__link">
+    Installation de unoconv-civi
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#si-vous-utilisez-une-version-debian-12-bookworm" class="md-nav__link">
-    Si vous utilisez une version debian &gt; 12 (Bookworm)
+  <a href="#historique-si-vous-utilisez-une-version-debian-13-trixie" class="md-nav__link">
+    Historique : Si vous utilisez une version debian &lt;13 (Trixie)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#historique-si-vous-utilisez-une-version-debian-12-bookworm" class="md-nav__link">
+    Historique : Si vous utilisez une version debian &gt; 12 (Bookworm)
   </a>
   
 </li>
@@ -1617,15 +1631,35 @@
                 
                 
                 <h1 id="installer-unoconv-les-codes-barres-cv-et-cli">Installer unoconv, les codes-barres, cv et cli<a class="headerlink" href="#installer-unoconv-les-codes-barres-cv-et-cli" title="Permanent link">&para;</a></h1>
-<h2 id="unoconv">Unoconv<a class="headerlink" href="#unoconv" title="Permanent link">&para;</a></h2>
-<p>Unoconv est un convertisseur qui génère des pdf à partir de documents Word; il est utilisé par l'extension CiviOffice qui génère les documents depuis la base. <br></p>
-<h3 id="si-vous-utilisez-une-version-debian-13-trixie">Si vous utilisez une version debian &lt;13 (Trixie)<a class="headerlink" href="#si-vous-utilisez-une-version-debian-13-trixie" title="Permanent link">&para;</a></h3>
+<h2 id="script-de-conversion-des-docx-en-pdf">Script de conversion des docx en pdf<a class="headerlink" href="#script-de-conversion-des-docx-en-pdf" title="Permanent link">&para;</a></h2>
+<p>Historiquement cette tâche était dévolue à Unoconv lancé par l'extension CiviOffice et libreoffice. <br>
+Unoconv n'est plus maintenu et n'est plus compatible avec les versions récentes de LibreOffice. 
+<br>Il est remplacé par un script bash, <strong>unoconv-civi</strong>, contenu dans le repertoire bin de l'application don du corps, qui ne nécéssite pas le paquet python-packaging.</p>
+<h3 id="installation-de-unoconv-civi">Installation de unoconv-civi<a class="headerlink" href="#installation-de-unoconv-civi" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>sudo -s
+cp wp-content/uploads/civicrm/ext/don_corps/bin/unoconv-civi /usr/local/bin/unoconv-civi
+sudo sed -i &#39;s/\r$//&#39; /usr/local/bin/unoconv-civi
+sudo chmod 755 /usr/local/bin/unoconv-civi
+</code></pre></div>
+<p>la commande sed supprime d'éventuels fins de ligne Windows qui apparaissent si le script transite par un PC.</p>
+<div class="highlight"><pre><span></span><code>sudo mkdir -p /var/lib/civioffice-home
+sudo chown www-data:www-data /var/lib/civioffice-home
+</code></pre></div>
+<p>Cette étape crée un répertoire de travail pour civioffice, utilisable par l'utilisateur www-data. dans le cas contraire Open Office ne fonctoinne pas.</p>
+<p>Pour tester, tapez <code>unoconv-civi</code> qui retourne le message suivant : <br>
+<code>aucun fichier en entrée</code><br></p>
+<p>Pour vérifier si la conversion se passe bien : </p>
+<div class="highlight"><pre><span></span><code>sudo -u www-data touch /tmp/test.txt
+sudo -u www-data /usr/local/bin/unoconv-civi -f pdf -o /tmp /tmp/test.txt; echo &quot;code: $?&quot;
+ls -l /tmp/test.pdf
+</code></pre></div>
+<h3 id="historique-si-vous-utilisez-une-version-debian-13-trixie">Historique : Si vous utilisez une version debian &lt;13 (Trixie)<a class="headerlink" href="#historique-si-vous-utilisez-une-version-debian-13-trixie" title="Permanent link">&para;</a></h3>
 <p>Unoconv est disponible sous forme de paquet et installe LibreOffice. Il a besoin du paquet python packaging pour fonctionner</p>
 <div class="highlight"><pre><span></span><code>apt-get update 
 apt-install python3-packaging
 apt-get install unoconv
 </code></pre></div>
-<h3 id="si-vous-utilisez-une-version-debian-12-bookworm">Si vous utilisez une version debian &gt; 12 (Bookworm)<a class="headerlink" href="#si-vous-utilisez-une-version-debian-12-bookworm" title="Permanent link">&para;</a></h3>
+<h3 id="historique-si-vous-utilisez-une-version-debian-12-bookworm">Historique : Si vous utilisez une version debian &gt; 12 (Bookworm)<a class="headerlink" href="#historique-si-vous-utilisez-une-version-debian-12-bookworm" title="Permanent link">&para;</a></h3>
 <p>Unoconv n'est plus maintenu dans Trixie (13) et va etre remplacé par unoserver, pas encore utilisé par CiviOffice. Vous devez donc l'installer séparément.  <br></p>
 <p>Il a besoin de LibreOffice et de python-packaging.  <br></p>
 <div class="highlight"><pre><span></span><code>apt-get update 
