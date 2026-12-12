@@ -359,8 +359,8 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#installation-de-unoconv-civi" class="md-nav__link">
-    Installation de unoconv-civi
+  <a href="#installation-de-soffice-unoconv-wrappersh" class="md-nav__link">
+    Installation de soffice-unoconv-wrapper.sh
   </a>
   
 </li>
@@ -1538,8 +1538,8 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#installation-de-unoconv-civi" class="md-nav__link">
-    Installation de unoconv-civi
+  <a href="#installation-de-soffice-unoconv-wrappersh" class="md-nav__link">
+    Installation de soffice-unoconv-wrapper.sh
   </a>
   
 </li>
@@ -1634,25 +1634,19 @@
 <h2 id="script-de-conversion-des-docx-en-pdf">Script de conversion des docx en pdf<a class="headerlink" href="#script-de-conversion-des-docx-en-pdf" title="Permanent link">&para;</a></h2>
 <p>Historiquement cette tâche était dévolue à Unoconv lancé par l'extension CiviOffice et libreoffice. <br>
 Unoconv n'est plus maintenu et n'est plus compatible avec les versions récentes de LibreOffice. 
-<br>Il est remplacé par un script bash, <strong>unoconv-civi</strong>, contenu dans le repertoire bin de l'application don du corps, qui ne nécéssite pas le paquet python-packaging.</p>
-<h3 id="installation-de-unoconv-civi">Installation de unoconv-civi<a class="headerlink" href="#installation-de-unoconv-civi" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>sudo -s
-cp wp-content/uploads/civicrm/ext/don_corps/bin/unoconv-civi /usr/local/bin/unoconv-civi
-sudo sed -i &#39;s/\r$//&#39; /usr/local/bin/unoconv-civi
-sudo chmod 755 /usr/local/bin/unoconv-civi
+<br>Il est remplacé par un script bash, <strong>soffice-unoconv-wrapper.sh</strong>, contenu dans le repertoire bin de l'application don du corps (une modification de CiviOffice est demandée), qui ne nécéssite pas le paquet python-packaging.</p>
+<h3 id="installation-de-soffice-unoconv-wrappersh">Installation de soffice-unoconv-wrapper.sh<a class="headerlink" href="#installation-de-soffice-unoconv-wrappersh" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>cp<span class="w"> </span>bin/soffice-unoconv-wrapper.sh<span class="w"> </span>/usr/local/bin/
+sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span>/usr/local/bin/soffice-unoconv-wrapper.sh
+sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;s/\r$//&#39;</span><span class="w"> </span>/usr/local/bin/unoconv-civi
 </code></pre></div>
-<p>la commande sed supprime d'éventuels fins de ligne Windows qui apparaissent si le script transite par un PC.</p>
-<div class="highlight"><pre><span></span><code>sudo mkdir -p /var/lib/civioffice-home
-sudo chown www-data:www-data /var/lib/civioffice-home
+la commande sed supprime d'éventuels fins de ligne Windows qui apparaissent si le script transite par un PC.</p>
+<p>Pour tester :
+   <div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="nb">test</span><span class="w"> </span>&gt;<span class="w"> </span>/tmp/test.txt
+sudo<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span>/usr/local/bin/soffice-unoconv-wrapper.sh<span class="w"> </span>-f<span class="w"> </span>pdf<span class="w"> </span>-o<span class="w"> </span>/tmp/test.pdf<span class="w"> </span>/tmp/test.txt
 </code></pre></div>
-<p>Cette étape crée un répertoire de travail pour civioffice, utilisable par l'utilisateur www-data. dans le cas contraire Open Office ne fonctoinne pas.</p>
-<p>Pour tester, tapez <code>unoconv-civi</code> qui retourne le message suivant : <br>
-<code>aucun fichier en entrée</code><br></p>
-<p>Pour vérifier si la conversion se passe bien : </p>
-<div class="highlight"><pre><span></span><code>sudo -u www-data touch /tmp/test.txt
-sudo -u www-data /usr/local/bin/unoconv-civi -f pdf -o /tmp /tmp/test.txt; echo &quot;code: $?&quot;
-ls -l /tmp/test.pdf
-</code></pre></div>
+Normalement, le fichier est converti en pdf</p>
+<p>Vous <a href="../../../Parametrage/admin/civioffice/">parametrerez CiviOffice ultérieurement</a> </p>
 <h3 id="historique-si-vous-utilisez-une-version-debian-13-trixie">Historique : Si vous utilisez une version debian &lt;13 (Trixie)<a class="headerlink" href="#historique-si-vous-utilisez-une-version-debian-13-trixie" title="Permanent link">&para;</a></h3>
 <p>Unoconv est disponible sous forme de paquet et installe LibreOffice. Il a besoin du paquet python packaging pour fonctionner</p>
 <div class="highlight"><pre><span></span><code>apt-get update 
