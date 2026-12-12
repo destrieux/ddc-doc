@@ -2,30 +2,25 @@
 ## Script de conversion des docx en pdf
 Historiquement cette tâche était dévolue à Unoconv lancé par l'extension CiviOffice et libreoffice. <br>
 Unoconv n'est plus maintenu et n'est plus compatible avec les versions récentes de LibreOffice. 
-<br>Il est remplacé par un script bash, **unoconv-civi**, contenu dans le repertoire bin de l'application don du corps, qui ne nécéssite pas le paquet python-packaging.
+<br>Il est remplacé par un script bash, **soffice-unoconv-wrapper.sh**, contenu dans le repertoire bin de l'application don du corps (une modification de CiviOffice est demandée), qui ne nécéssite pas le paquet python-packaging.
 
-### Installation de unoconv-civi
+### Installation de soffice-unoconv-wrapper.sh
 
-    sudo -s
-    cp wp-content/uploads/civicrm/ext/don_corps/bin/unoconv-civi /usr/local/bin/unoconv-civi
-    sudo sed -i 's/\r$//' /usr/local/bin/unoconv-civi
-    sudo chmod 755 /usr/local/bin/unoconv-civi
-
+   ```bash
+   sudo cp bin/soffice-unoconv-wrapper.sh /usr/local/bin/
+   sudo chmod 755 /usr/local/bin/soffice-unoconv-wrapper.sh
+   sudo sed -i 's/\r$//' /usr/local/bin/unoconv-civi
+   ```
 la commande sed supprime d'éventuels fins de ligne Windows qui apparaissent si le script transite par un PC.
 
-    sudo mkdir -p /var/lib/civioffice-home
-    sudo chown www-data:www-data /var/lib/civioffice-home
+Pour tester :
+   ```bash
+   echo test > /tmp/test.txt
+   sudo -u www-data /usr/local/bin/soffice-unoconv-wrapper.sh -f pdf -o /tmp/test.pdf /tmp/test.txt
+   ```
+Normalement, le fichier est converti en pdf
 
-Cette étape crée un répertoire de travail pour civioffice, utilisable par l'utilisateur www-data. dans le cas contraire Open Office ne fonctoinne pas.
-
-Pour tester, tapez ```unoconv-civi``` qui retourne le message suivant : <br>
-```aucun fichier en entrée```<br>
-
-Pour vérifier si la conversion se passe bien : 
-
-    sudo -u www-data touch /tmp/test.txt
-    sudo -u www-data /usr/local/bin/unoconv-civi -f pdf -o /tmp /tmp/test.txt; echo "code: $?"
-    ls -l /tmp/test.pdf
+Vous [parametrerez CiviOffice ultérieurement](../../Parametrage/admin/civioffice.md) 
 
 ### Historique : Si vous utilisez une version debian <13 (Trixie)
 Unoconv est disponible sous forme de paquet et installe LibreOffice. Il a besoin du paquet python packaging pour fonctionner
