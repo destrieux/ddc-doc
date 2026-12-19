@@ -1638,7 +1638,7 @@ Unoconv n'est plus maintenu et n'est plus compatible avec les versions récentes
 <h3 id="installation-de-soffice-unoconv-wrappersh">Installation de soffice-unoconv-wrapper.sh<a class="headerlink" href="#installation-de-soffice-unoconv-wrappersh" title="Permanent link">&para;</a></h3>
 <p><div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>cp<span class="w"> </span>bin/soffice-unoconv-wrapper.sh<span class="w"> </span>/usr/local/bin/
 sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span>/usr/local/bin/soffice-unoconv-wrapper.sh
-sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;s/\r$//&#39;</span><span class="w"> </span>/usr/local/bin/unoconv-civi
+sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;s/\r$//&#39;</span><span class="w"> </span>/usr/local/bin/soffice-unoconv-wrapper.sh
 </code></pre></div>
 la commande sed supprime d'éventuels fins de ligne Windows qui apparaissent si le script transite par un PC.</p>
 <p>Pour tester :
