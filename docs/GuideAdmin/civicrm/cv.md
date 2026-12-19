@@ -9,7 +9,7 @@ Unoconv n'est plus maintenu et n'est plus compatible avec les versions récentes
    ```bash
    sudo cp bin/soffice-unoconv-wrapper.sh /usr/local/bin/
    sudo chmod 755 /usr/local/bin/soffice-unoconv-wrapper.sh
-   sudo sed -i 's/\r$//' /usr/local/bin/unoconv-civi
+   sudo sed -i 's/\r$//' /usr/local/bin/soffice-unoconv-wrapper.sh
    ```
 la commande sed supprime d'éventuels fins de ligne Windows qui apparaissent si le script transite par un PC.
 
