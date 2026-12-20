@@ -24,6 +24,17 @@ Les permissions sont réglées finement dans : <br>
 **Administrer > Utilisateurs et permissions > Accéder aux listes de controle > Autorisations Wordpress**.
 > Elles sont normalement correctement réglées à l'installation de l'extension Don du Corps et vous n'avez pas besoin de les modifier.
 
+
+Si vous voulez les mettre à jour vous pouvez le faire à la main ou bien en bloc à partir du fichier :
+```bash
+/var/www/html/ddctest/wp-content/uploads/civicrm/ext/don_corps/mgd/00_Civicrm_WP_perm.txt
+```
+Pour prendre en compre les modifications de ce fichier : 
+```bash
+cd /var/www/html/ddctest
+cv ev 'Civi\DonCorps\WPUsers\WPPriviledges::ModifyCaps("00_Civicrm_WP_perm.txt");'
+```
+
 Les permissions type sont :
 ![permissions type](../../img/Reglage_ACL_Civicrm.png)
 
@@ -32,18 +43,27 @@ Si les permissions d'accès aux fichiers de /var/www sont trop larges, vous aure
 
 Pour éviter ce problème, activez [.htaccess]( https://civicrm.org/advisory/civi-sa-2014-001-risk-information-disclosure)
 
-```nano /etc/apache2/apache2.conf```
+```bash
+nano /etc/apache2/apache2.conf
+```
 
 * Naviguez jusqu'aux lignes suivantes <br>
-```<Directory /var/www/>``` <br>
-```Options Indexes FollowSymLinks``` <br>
-```AllowOverride None``` <br>
-```Require all granted``` <br>
-```</Directory>``` <br>
+```bash
+<Directory /var/www/>
+Options Indexes FollowSymLinks
+AllowOverride None
+Require all granted
+</Directory>
+```
 
 * Changez : <br>
-```AllowOverride None``` par ```AllowOverride All```
+```bash
+AllowOverride None 
+par AllowOverride All
+```
 
 * Relancez Apache2 <br>
-```systemctl restart apache2```
+```bash
+systemctl restart apache2
+```
 
