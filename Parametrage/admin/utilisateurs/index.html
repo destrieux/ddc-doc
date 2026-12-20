@@ -1549,28 +1549,40 @@ Crée un utilisateur CiviCRM par utilisateur Wordpress. </p>
 <blockquote>
 <p>Elles sont normalement correctement réglées à l'installation de l'extension Don du Corps et vous n'avez pas besoin de les modifier.</p>
 </blockquote>
+<p>Si vous voulez les mettre à jour vous pouvez le faire à la main ou bien en bloc à partir du fichier :
+<div class="highlight"><pre><span></span><code>/var/www/html/ddctest/wp-content/uploads/civicrm/ext/don_corps/mgd/00_Civicrm_WP_perm.txt
+</code></pre></div>
+Pour prendre en compre les modifications de ce fichier : 
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/var/www/html/ddctest
+cv<span class="w"> </span>ev<span class="w"> </span><span class="s1">&#39;Civi\DonCorps\WPUsers\WPPriviledges::ModifyCaps(&quot;00_Civicrm_WP_perm.txt&quot;);&#39;</span>
+</code></pre></div></p>
 <p>Les permissions type sont :
 <img alt="permissions type" src="../../../img/Reglage_ACL_Civicrm.png" /></p>
 <h2 id="limiter-les-repertoires-lisibles">Limiter les répertoires lisibles<a class="headerlink" href="#limiter-les-repertoires-lisibles" title="Permanent link">&para;</a></h2>
 <p>Si les permissions d'accès aux fichiers de /var/www sont trop larges, vous aurez un avertissement de sécurité.</p>
 <p>Pour éviter ce problème, activez <a href="https://civicrm.org/advisory/civi-sa-2014-001-risk-information-disclosure">.htaccess</a></p>
-<p><code>nano /etc/apache2/apache2.conf</code></p>
+<div class="highlight"><pre><span></span><code>nano<span class="w"> </span>/etc/apache2/apache2.conf
+</code></pre></div>
 <ul>
 <li>
 <p>Naviguez jusqu'aux lignes suivantes <br>
-<code>&lt;Directory /var/www/&gt;</code> <br>
-<code>Options Indexes FollowSymLinks</code> <br>
-<code>AllowOverride None</code> <br>
-<code>Require all granted</code> <br>
-<code>&lt;/Directory&gt;</code> <br></p>
+<div class="highlight"><pre><span></span><code>&lt;Directory<span class="w"> </span>/var/www/&gt;
+Options<span class="w"> </span>Indexes<span class="w"> </span>FollowSymLinks
+AllowOverride<span class="w"> </span>None
+Require<span class="w"> </span>all<span class="w"> </span>granted
+&lt;/Directory&gt;
+</code></pre></div></p>
 </li>
 <li>
 <p>Changez : <br>
-<code>AllowOverride None</code> par <code>AllowOverride All</code></p>
+<div class="highlight"><pre><span></span><code>AllowOverride<span class="w"> </span>None<span class="w"> </span>
+par<span class="w"> </span>AllowOverride<span class="w"> </span>All
+</code></pre></div></p>
 </li>
 <li>
 <p>Relancez Apache2 <br>
-<code>systemctl restart apache2</code></p>
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>restart<span class="w"> </span>apache2
+</code></pre></div></p>
 </li>
 </ul>
                 
