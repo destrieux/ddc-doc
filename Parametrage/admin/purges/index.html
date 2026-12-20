@@ -1513,7 +1513,7 @@
 <p>La purge des données comporte plusieurs étapes :</p>
 <ul>
 <li>Des requêtes SearchKit rattachent les contacts à des groupes dynamiques (par exemple <em>donneurs dont les opérations funéraires sont achevées depuis plus de 5 ans</em>, <em>Dons annulés</em>...),</li>
-<li>une API purge les contacts de chacun des groupes en appliquant des règles différentes, définies par l'arrêté : <br><code>/var/www/html/ddctest/wp-content/uploads/civicrm//ext/don_corps/api/v3/Contact/Purge.php</code></li>
+<li>une API purge les contacts de chacun des groupes en appliquant des règles différentes, définies par l'arrêté : <br><code>/var/www/html/ddctest/wp-content/uploads/civicrm/ext/don_corps/api/v3/Contact/Purge.php</code></li>
 </ul>
 <blockquote>
 <p>Dans les anciennes installations : <em>/var/www/html/ddctest/wp-content/plugins/civicrm/civicrm/ext/don_corps/api/v3/Contact/Purge.php</em>. <br>
@@ -1522,7 +1522,7 @@ Voyez <a href="../../../GuideAdmin/civicrm/extensions/#localisation-des-extensio
 </blockquote>
 <h2 id="definir-le-fichier-de-log-des-purges-optionnel">Définir le fichier de log des purges (optionnel): <br><a class="headerlink" href="#definir-le-fichier-de-log-des-purges-optionnel" title="Permanent link">&para;</a></h2>
 <p>Les logs des purges s'écrivent par défaut dans <em>/var/www/html/ddctest/wp-content/uploads/civicrm/ConfigAndLog.purge.log</em>. Si vous souhaitez modifier la localisation de ce fichier : <br>
-<code>nano wp-content/plugins/civicrm/civicrm/ext/don_corps/api/v3/Contact/Purge.php</code> <br></p>
+<code>nano /var/www/html/ddctest/wp-content/uploads/civicrm/ext/don_corps/api/v3/Contact/Purge.php</code> <br></p>
 <p>Modifiez à la valeur souhaitée : la variable <code>$logfile</code></p>
 <h2 id="lancez-les-purges-a-la-main">Lancez les purges à la main<a class="headerlink" href="#lancez-les-purges-a-la-main" title="Permanent link">&para;</a></h2>
 <p><code>cd /var/www/html/ddctest/wp-content/uploads/civicrm/ext/don_corps</code><br>
