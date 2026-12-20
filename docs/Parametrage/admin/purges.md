@@ -14,12 +14,12 @@ Voyez [Localisation des extensions](../../GuideAdmin/civicrm/extensions.md#local
 ## Définir le fichier de log des purges (optionnel): <br>
 
 Les logs des purges s'écrivent par défaut dans */var/www/html/ddctest/wp-content/uploads/civicrm/ConfigAndLog.purge.log*. Si vous souhaitez modifier la localisation de ce fichier : <br>
-```nano /var/www/html/ddctest/wp-content/uploads/civicrm/ConfigAndLog.purge.log``` <br>
+```nano wp-content/plugins/civicrm/civicrm/ext/don_corps/api/v3/Contact/Purge.php``` <br>
 
 Modifiez à la valeur souhaitée : la variable ```$logfile ```
 
 ## Lancez les purges à la main 
-```cd /var/www/html/ddctest/wp-content/uploads/civicrm/ConfigAndLog.purge.log```<br>
+```cd /var/www/html/ddctest/wp-content/uploads/civicrm/ext/don_corps```<br>
 ```cv api Contact.Purge``` <br>
 Les groupes de purges sont traités et les contacts sont supprimés ou leur identité est modifiée pour *Anonymisé ANONYMISE*.
 
