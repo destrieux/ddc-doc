@@ -1522,10 +1522,10 @@ Voyez <a href="../../../GuideAdmin/civicrm/extensions/#localisation-des-extensio
 </blockquote>
 <h2 id="definir-le-fichier-de-log-des-purges-optionnel">Définir le fichier de log des purges (optionnel): <br><a class="headerlink" href="#definir-le-fichier-de-log-des-purges-optionnel" title="Permanent link">&para;</a></h2>
 <p>Les logs des purges s'écrivent par défaut dans <em>/var/www/html/ddctest/wp-content/uploads/civicrm/ConfigAndLog.purge.log</em>. Si vous souhaitez modifier la localisation de ce fichier : <br>
-<code>nano /var/www/html/ddctest/wp-content/uploads/civicrm/ConfigAndLog.purge.log</code> <br></p>
+<code>nano wp-content/plugins/civicrm/civicrm/ext/don_corps/api/v3/Contact/Purge.php</code> <br></p>
 <p>Modifiez à la valeur souhaitée : la variable <code>$logfile</code></p>
 <h2 id="lancez-les-purges-a-la-main">Lancez les purges à la main<a class="headerlink" href="#lancez-les-purges-a-la-main" title="Permanent link">&para;</a></h2>
-<p><code>cd /var/www/html/ddctest/wp-content/uploads/civicrm/ConfigAndLog.purge.log</code><br>
+<p><code>cd /var/www/html/ddctest/wp-content/uploads/civicrm/ext/don_corps</code><br>
 <code>cv api Contact.Purge</code> <br>
 Les groupes de purges sont traités et les contacts sont supprimés ou leur identité est modifiée pour <em>Anonymisé ANONYMISE</em>.</p>
 <h2 id="automatiser-les-purges">Automatiser les purges<a class="headerlink" href="#automatiser-les-purges" title="Permanent link">&para;</a></h2>
