@@ -4,7 +4,7 @@ L'article 4 de l'[arrêté du 22 juillet 2023](https://www.legifrance.gouv.fr/do
 La purge des données comporte plusieurs étapes :
 
 * Des requêtes SearchKit rattachent les contacts à des groupes dynamiques (par exemple *donneurs dont les opérations funéraires sont achevées depuis plus de 5 ans*, *Dons annulés*...),
-* une API purge les contacts de chacun des groupes en appliquant des règles différentes, définies par l'arrêté : <br>```/var/www/html/ddctest/wp-content/uploads/civicrm//ext/don_corps/api/v3/Contact/Purge.php```
+* une API purge les contacts de chacun des groupes en appliquant des règles différentes, définies par l'arrêté : <br>```/var/www/html/ddctest/wp-content/uploads/civicrm/ext/don_corps/api/v3/Contact/Purge.php```
 
 > Dans les anciennes installations : */var/www/html/ddctest/wp-content/plugins/civicrm/civicrm/ext/don_corps/api/v3/Contact/Purge.php*. <br>
 Voyez [Localisation des extensions](../../GuideAdmin/civicrm/extensions.md#localisation-des-extensions) pour les migrer dans leur localisation officielle actuelle.
@@ -14,7 +14,7 @@ Voyez [Localisation des extensions](../../GuideAdmin/civicrm/extensions.md#local
 ## Définir le fichier de log des purges (optionnel): <br>
 
 Les logs des purges s'écrivent par défaut dans */var/www/html/ddctest/wp-content/uploads/civicrm/ConfigAndLog.purge.log*. Si vous souhaitez modifier la localisation de ce fichier : <br>
-```nano wp-content/plugins/civicrm/civicrm/ext/don_corps/api/v3/Contact/Purge.php``` <br>
+```nano /var/www/html/ddctest/wp-content/uploads/civicrm/ext/don_corps/api/v3/Contact/Purge.php``` <br>
 
 Modifiez à la valeur souhaitée : la variable ```$logfile ```
 
