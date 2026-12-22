@@ -15,8 +15,9 @@ L'extension don_corps nécessite le téléchargement préalable des extensions s
 | [de.systopia.eventmessages](https://github.com/systopia/de.systopia.eventmessages/archive/refs/heads/master.zip) | Envoie les courriels relatifs aux événements (cérémonies…) |
 | [sktokens](https://lab.civicrm.org/extensions/sktokens/-/archive/main/sktokens-main.zip?ref_type=heads) | Crée des tokens à partir de la base de données, utilisables dans les messages |
 | [Advanced logging with Changelog](https://lab.civicrm.org/extensions/advloggingwithchangelog/-/archive/master/advloggingwithchangelog-master.zip?ref_type=heads) | Combine les journalisations simples (qui a fait) et détaillées (quoi et quand) |
+| [FrenchCodesPostaux](https://github.com/ALLINAPPLI/frenchpostcodes/archive/refs/heads/master.zip) | Utilise l'API de l'IGN pour completer les adresses.
 
-> Pour le moment, l'extension [FrenchCodesPostaux](https://github.com/allinappli/frenchCodePost-civicrm), qui utilise l'API de La Poste pour compléter les adresses, est incompatible avec org.civicrm.contactlayout.
+
 
 ## Localisation des extensions
 
@@ -46,6 +47,7 @@ L'extension don_corps nécessite le téléchargement préalable des extensions s
         mv org.civicoop.emailapi        /var/www/html/ddctest/wp-content/uploads/civicrm/ext/
         mv org.civicrm.contactlayout    /var/www/html/ddctest/wp-content/uploads/civicrm/ext/
         mv sktokens                     /var/www/html/ddctest/wp-content/uploads/civicrm/ext/
+        mv frenchpostcodes/             /var/www/html/ddctest/wp-content/uploads/civicrm/ext/
         ```
     4. Rafraîchissez les caches pour que CiviCRM localise à nouveau les extensions :
         ```bash
@@ -62,6 +64,9 @@ L'extension don_corps nécessite le téléchargement préalable des extensions s
 * Vous pouvez aussi utiliser une archive contenant toutes les extensions nécessaires. Elle doit être téléchargée et décompressée dans ce même dossier.
 
 > Il n'est pas nécessaire d'installer les extensions à ce stade : il suffit de les télécharger et de les déposer dans le dossier *ad hoc*. Elles s'installeront en même temps que l'extension *don_corps*.
+
+## Contournement du bug FrenchCodesPostaux
+La version 2.0.1 de FrenchCodesPostaux induit une erreur JavaScript sur les blocs civicrm.contactlayout sans champ d'adresse. Elle est corrigée sur github dans *master*
 
 ## Contournement des bugs CiviOffice
 ### Impression des documenst à partir d'évenements

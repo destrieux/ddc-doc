@@ -22,6 +22,37 @@ Normalement, le fichier est converti en pdf
 
 Vous [parametrerez CiviOffice ultérieurement](../../Parametrage/admin/civioffice.md) 
 
+<!--
+Sur MAMP : 
+
+1/ Créer un petit script lanceur 
+*********************************
+
+cat > ~/bin/civioffice-unoconv.sh <<'EOF'
+
+#!/bin/bash
+export SOFFICE_BINARY="/Applications/LibreOffice.app/Contents/MacOS/soffice"
+export PATH="/Applications/LibreOffice.app/Contents/MacOS:/usr/local/bin:/usr/bin:/bin"
+exec /usr/local/bin/soffice-unoconv-wrapper.sh "$@"
+
+EOF
+chmod +x ~/bin/civioffice-unoconv.sh
+
+2/ Indiquer le chemin de ce lanceur dans le parametrage de CiviOffice, à la place unoconv
+***********************************
+
+3/ Modifier .../ext/de.systopia.civioffice/Civi/Civioffice/FilesystemUtil.php
+**********************************
+Remplacer la partie suppression de fichier, autour de la ligne 54 :
+
+else {
+  $file = $fileInfo->getPathname();
+  if ((file_exists($file) || is_link($file)) && !unlink($file)) {
+    throw new \RuntimeException("Unable to remove '{$file}'");
+  }
+}
+-->
+
 ### Historique : Si vous utilisez une version debian <13 (Trixie)
 Unoconv est disponible sous forme de paquet et installe LibreOffice. Il a besoin du paquet python packaging pour fonctionner
 
