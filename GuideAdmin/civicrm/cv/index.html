@@ -1647,6 +1647,37 @@ sudo<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> <
 </code></pre></div>
 Normalement, le fichier est converti en pdf</p>
 <p>Vous <a href="../../../Parametrage/admin/civioffice/">parametrerez CiviOffice ultérieurement</a> </p>
+<!--
+Sur MAMP : 
+
+1/ Créer un petit script lanceur 
+*********************************
+
+cat > ~/bin/civioffice-unoconv.sh <<'EOF'
+
+#!/bin/bash
+export SOFFICE_BINARY="/Applications/LibreOffice.app/Contents/MacOS/soffice"
+export PATH="/Applications/LibreOffice.app/Contents/MacOS:/usr/local/bin:/usr/bin:/bin"
+exec /usr/local/bin/soffice-unoconv-wrapper.sh "$@"
+
+EOF
+chmod +x ~/bin/civioffice-unoconv.sh
+
+2/ Indiquer le chemin de ce lanceur dans le parametrage de CiviOffice, à la place unoconv
+***********************************
+
+3/ Modifier .../ext/de.systopia.civioffice/Civi/Civioffice/FilesystemUtil.php
+**********************************
+Remplacer la partie suppression de fichier, autour de la ligne 54 :
+
+else {
+  $file = $fileInfo->getPathname();
+  if ((file_exists($file) || is_link($file)) && !unlink($file)) {
+    throw new \RuntimeException("Unable to remove '{$file}'");
+  }
+}
+-->
+
 <h3 id="historique-si-vous-utilisez-une-version-debian-13-trixie">Historique : Si vous utilisez une version debian &lt;13 (Trixie)<a class="headerlink" href="#historique-si-vous-utilisez-une-version-debian-13-trixie" title="Permanent link">&para;</a></h3>
 <p>Unoconv est disponible sous forme de paquet et installe LibreOffice. Il a besoin du paquet python packaging pour fonctionner</p>
 <div class="highlight"><pre><span></span><code>apt-get update 

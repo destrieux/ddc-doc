@@ -377,6 +377,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#contournement-du-bug-frenchcodespostaux" class="md-nav__link">
+    Contournement du bug FrenchCodesPostaux
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#contournement-des-bugs-civioffice" class="md-nav__link">
     Contournement des bugs CiviOffice
   </a>
@@ -1503,6 +1510,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#contournement-du-bug-frenchcodespostaux" class="md-nav__link">
+    Contournement du bug FrenchCodesPostaux
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#contournement-des-bugs-civioffice" class="md-nav__link">
     Contournement des bugs CiviOffice
   </a>
@@ -1602,11 +1616,12 @@
 <td><a href="https://lab.civicrm.org/extensions/advloggingwithchangelog/-/archive/master/advloggingwithchangelog-master.zip?ref_type=heads">Advanced logging with Changelog</a></td>
 <td>Combine les journalisations simples (qui a fait) et détaillées (quoi et quand)</td>
 </tr>
+<tr>
+<td><a href="https://github.com/ALLINAPPLI/frenchpostcodes/archive/refs/heads/master.zip">FrenchCodesPostaux</a></td>
+<td>Utilise l'API de l'IGN pour completer les adresses.</td>
+</tr>
 </tbody>
 </table>
-<blockquote>
-<p>Pour le moment, l'extension <a href="https://github.com/allinappli/frenchCodePost-civicrm">FrenchCodesPostaux</a>, qui utilise l'API de La Poste pour compléter les adresses, est incompatible avec org.civicrm.contactlayout.</p>
-</blockquote>
 <h2 id="localisation-des-extensions">Localisation des extensions<a class="headerlink" href="#localisation-des-extensions" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Historiquement, les extensions ajoutées par l'utilisateur étaient placées dans le dossier <code>/var/www/html/ddctest/wp-content/plugins/civicrm/civicrm/ext/</code>, qui est écrasé à chaque mise à jour de CiviCRM, avec un risque de les perdre.</li>
@@ -1633,6 +1648,7 @@ mv<span class="w"> </span>org.civicoop.documents<span class="w">       </span>/v
 mv<span class="w"> </span>org.civicoop.emailapi<span class="w">        </span>/var/www/html/ddctest/wp-content/uploads/civicrm/ext/
 mv<span class="w"> </span>org.civicrm.contactlayout<span class="w">    </span>/var/www/html/ddctest/wp-content/uploads/civicrm/ext/
 mv<span class="w"> </span>sktokens<span class="w">                     </span>/var/www/html/ddctest/wp-content/uploads/civicrm/ext/
+mv<span class="w"> </span>frenchpostcodes/<span class="w">             </span>/var/www/html/ddctest/wp-content/uploads/civicrm/ext/
 </code></pre></div></li>
 <li>Rafraîchissez les caches pour que CiviCRM localise à nouveau les extensions :
     <div class="highlight"><pre><span></span><code>cv<span class="w"> </span>flush
@@ -1651,6 +1667,8 @@ mv<span class="w"> </span>sktokens<span class="w">                     </span>/v
 <blockquote>
 <p>Il n'est pas nécessaire d'installer les extensions à ce stade : il suffit de les télécharger et de les déposer dans le dossier <em>ad hoc</em>. Elles s'installeront en même temps que l'extension <em>don_corps</em>.</p>
 </blockquote>
+<h2 id="contournement-du-bug-frenchcodespostaux">Contournement du bug FrenchCodesPostaux<a class="headerlink" href="#contournement-du-bug-frenchcodespostaux" title="Permanent link">&para;</a></h2>
+<p>La version 2.0.1 de FrenchCodesPostaux induit une erreur JavaScript sur les blocs civicrm.contactlayout sans champ d'adresse. Elle est corrigée sur github dans <em>master</em></p>
 <h2 id="contournement-des-bugs-civioffice">Contournement des bugs CiviOffice<a class="headerlink" href="#contournement-des-bugs-civioffice" title="Permanent link">&para;</a></h2>
 <h3 id="impression-des-documenst-a-partir-devenements">Impression des documenst à partir d'évenements<a class="headerlink" href="#impression-des-documenst-a-partir-devenements" title="Permanent link">&para;</a></h3>
 <ul>
