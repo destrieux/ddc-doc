@@ -65,11 +65,6 @@ Vous pouvez accéder à la base wordpress depuis
 ```user : root```<br>
 ```password : MARIADB_ROOT_PWD```<br>
 
-## Unoconv
-Unoconv est utilisé pour générer des pdf à partir de documents docx. <br>
-
-A partir de Trixie (debian13), le paquet unoconv n'est plus maintenu. Si vous utilisez une version supérieure à 12, vous devez [l'installer manuellement](../civicrm/cv.md). 
-
 ## Montage d'un volume samba partagé
 CiviOffice est une extension de CiviCRM qui génère les documents (courriers, cartes...) à partir de [modèles modifiables par l'utilisateur](../../Parametrage/user.md) avec un systeme de jetons remontant des informations de la base de données.
 

@@ -1,23 +1,30 @@
-# Installer unoconv, les codes-barres, cv et cli
+# Installer libreOffice, le script de conversion docx vers pdf, les codes-barres, cv et cli
+## libreOffice
+```bash
+apt-get update 
+apt-get install libreOffice 
+```
+
 ## Script de conversion des docx en pdf
-Historiquement cette tâche était dévolue à Unoconv lancé par l'extension CiviOffice et libreoffice. <br>
+Historiquement Unoconv était lancé par CiviOffice pour convertir en pdf les docx produits par LibreOfffice.<br>
 Unoconv n'est plus maintenu et n'est plus compatible avec les versions récentes de LibreOffice. 
-<br>Il est remplacé par un script bash, **soffice-unoconv-wrapper.sh**, contenu dans le repertoire bin de l'application don du corps (une modification de CiviOffice est demandée), qui ne nécéssite pas le paquet python-packaging.
+<br>
+Il est remplacé par un script bash, **soffice-unoconv-wrapper.sh**, contenu dans le repertoire bin de l'application don du corps. Contrairement à unoconv, ce script ne nécéssite pas le paquet python-packaging.
 
-### Installation de soffice-unoconv-wrapper.sh
+[soffice-unoconv-wrapper.sh est détaillé ici](soffice-unoconv-wrapper.md).
 
-   ```bash
-   sudo cp bin/soffice-unoconv-wrapper.sh /usr/local/bin/
-   sudo chmod 755 /usr/local/bin/soffice-unoconv-wrapper.sh
-   sudo sed -i 's/\r$//' /usr/local/bin/soffice-unoconv-wrapper.sh
-   ```
+```bash
+sudo cp bin/soffice-unoconv-wrapper.sh /usr/local/bin/
+sudo chmod 755 /usr/local/bin/soffice-unoconv-wrapper.sh
+sudo sed -i 's/\r$//' /usr/local/bin/soffice-unoconv-wrapper.sh
+```
 la commande sed supprime d'éventuels fins de ligne Windows qui apparaissent si le script transite par un PC.
 
 Pour tester :
-   ```bash
-   echo test > /tmp/test.txt
-   sudo -u www-data /usr/local/bin/soffice-unoconv-wrapper.sh -f pdf -o /tmp/test.pdf /tmp/test.txt
-   ```
+```bash
+echo test > /tmp/test.txt
+sudo -u www-data /usr/local/bin/soffice-unoconv-wrapper.sh -f pdf -o /tmp/test.pdf /tmp/test.txt
+```
 Normalement, le fichier est converti en pdf
 
 Vous [parametrerez CiviOffice ultérieurement](../../Parametrage/admin/civioffice.md) 
@@ -51,22 +58,16 @@ else {
     throw new \RuntimeException("Unable to remove '{$file}'");
   }
 }
--->
 
-### Historique : Si vous utilisez une version debian <13 (Trixie)
-Unoconv est disponible sous forme de paquet et installe LibreOffice. Il a besoin du paquet python packaging pour fonctionner
 
-    apt-get update 
-    apt-install python3-packaging
-    apt-get install unoconv 
+
 
 ### Historique : Si vous utilisez une version debian > 12 (Bookworm)
 Unoconv n'est plus maintenu dans Trixie (13) et va etre remplacé par unoserver, pas encore utilisé par CiviOffice. Vous devez donc l'installer séparément.  <br>
 
 Il a besoin de LibreOffice et de python-packaging.  <br>
 
-    apt-get update 
-    apt-get install libreoffice 
+
     apt-get install python3-packaging
 
 Il a aussi besoin de du connecteur python UNO qui s'installe normalement avec le paquet LibreOffice.  <br>
@@ -105,7 +106,7 @@ et
 Tapez ```unoconv``` qui retourne le message suivant : <br>
 ```unoconv: you have to provide a filename or url as argument```<br>
 ```Try unoconv -h for more information.``` <br>
-
+-->
 ## Police LibreBarcode39-Regular.ttf 
 Elle sera utile pour imprimer des codes-barres. <br>
 Elle est téléchargeable depuis [Google Fonts](https://fonts.google.com/specimen/Libre+Barcode+39).
