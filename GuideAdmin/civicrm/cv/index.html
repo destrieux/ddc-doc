@@ -85,7 +85,7 @@
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
     <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
     
-      <a href="#installer-unoconv-les-codes-barres-cv-et-cli" tabindex="0" class="md-skip">
+      <a href="#installer-libreoffice-le-script-de-conversion-docx-vers-pdf-les-codes-barres-cv-et-cli" tabindex="0" class="md-skip">
         Skip to content
       </a>
     
@@ -351,43 +351,16 @@
     <ul class="md-nav__list" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#libreoffice" class="md-nav__link">
+    libreOffice
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#script-de-conversion-des-docx-en-pdf" class="md-nav__link">
     Script de conversion des docx en pdf
   </a>
-  
-    <nav class="md-nav">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#installation-de-soffice-unoconv-wrappersh" class="md-nav__link">
-    Installation de soffice-unoconv-wrapper.sh
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#historique-si-vous-utilisez-une-version-debian-13-trixie" class="md-nav__link">
-    Historique : Si vous utilisez une version debian &lt;13 (Trixie)
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#historique-si-vous-utilisez-une-version-debian-12-bookworm" class="md-nav__link">
-    Historique : Si vous utilisez une version debian &gt; 12 (Bookworm)
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#pour-tester" class="md-nav__link">
-    Pour tester,
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1530,43 +1503,16 @@
     <ul class="md-nav__list" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#libreoffice" class="md-nav__link">
+    libreOffice
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#script-de-conversion-des-docx-en-pdf" class="md-nav__link">
     Script de conversion des docx en pdf
   </a>
-  
-    <nav class="md-nav">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#installation-de-soffice-unoconv-wrappersh" class="md-nav__link">
-    Installation de soffice-unoconv-wrapper.sh
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#historique-si-vous-utilisez-une-version-debian-13-trixie" class="md-nav__link">
-    Historique : Si vous utilisez une version debian &lt;13 (Trixie)
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#historique-si-vous-utilisez-une-version-debian-12-bookworm" class="md-nav__link">
-    Historique : Si vous utilisez une version debian &gt; 12 (Bookworm)
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#pour-tester" class="md-nav__link">
-    Pour tester,
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1630,19 +1576,24 @@
                   <a href="https://github.com/destrieux/don_corps/edit/master/docs/GuideAdmin/civicrm/cv.md" title="Edit this page" class="md-icon md-content__icon">&#xE3C9;</a>
                 
                 
-                <h1 id="installer-unoconv-les-codes-barres-cv-et-cli">Installer unoconv, les codes-barres, cv et cli<a class="headerlink" href="#installer-unoconv-les-codes-barres-cv-et-cli" title="Permanent link">&para;</a></h1>
+                <h1 id="installer-libreoffice-le-script-de-conversion-docx-vers-pdf-les-codes-barres-cv-et-cli">Installer libreOffice, le script de conversion docx vers pdf, les codes-barres, cv et cli<a class="headerlink" href="#installer-libreoffice-le-script-de-conversion-docx-vers-pdf-les-codes-barres-cv-et-cli" title="Permanent link">&para;</a></h1>
+<h2 id="libreoffice">libreOffice<a class="headerlink" href="#libreoffice" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>apt-get<span class="w"> </span>update<span class="w"> </span>
+apt-get<span class="w"> </span>install<span class="w"> </span>libreOffice<span class="w"> </span>
+</code></pre></div>
 <h2 id="script-de-conversion-des-docx-en-pdf">Script de conversion des docx en pdf<a class="headerlink" href="#script-de-conversion-des-docx-en-pdf" title="Permanent link">&para;</a></h2>
-<p>Historiquement cette tâche était dévolue à Unoconv lancé par l'extension CiviOffice et libreoffice. <br>
+<p>Historiquement Unoconv était lancé par CiviOffice pour convertir en pdf les docx produits par LibreOfffice.<br>
 Unoconv n'est plus maintenu et n'est plus compatible avec les versions récentes de LibreOffice. 
-<br>Il est remplacé par un script bash, <strong>soffice-unoconv-wrapper.sh</strong>, contenu dans le repertoire bin de l'application don du corps (une modification de CiviOffice est demandée), qui ne nécéssite pas le paquet python-packaging.</p>
-<h3 id="installation-de-soffice-unoconv-wrappersh">Installation de soffice-unoconv-wrapper.sh<a class="headerlink" href="#installation-de-soffice-unoconv-wrappersh" title="Permanent link">&para;</a></h3>
+<br>
+Il est remplacé par un script bash, <strong>soffice-unoconv-wrapper.sh</strong>, contenu dans le repertoire bin de l'application don du corps. Contrairement à unoconv, ce script ne nécéssite pas le paquet python-packaging.</p>
+<p><a href="../soffice-unoconv-wrapper/">soffice-unoconv-wrapper.sh est détaillé ici</a>.</p>
 <p><div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>cp<span class="w"> </span>bin/soffice-unoconv-wrapper.sh<span class="w"> </span>/usr/local/bin/
 sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span>/usr/local/bin/soffice-unoconv-wrapper.sh
 sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;s/\r$//&#39;</span><span class="w"> </span>/usr/local/bin/soffice-unoconv-wrapper.sh
 </code></pre></div>
 la commande sed supprime d'éventuels fins de ligne Windows qui apparaissent si le script transite par un PC.</p>
 <p>Pour tester :
-   <div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="nb">test</span><span class="w"> </span>&gt;<span class="w"> </span>/tmp/test.txt
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="nb">test</span><span class="w"> </span>&gt;<span class="w"> </span>/tmp/test.txt
 sudo<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span>/usr/local/bin/soffice-unoconv-wrapper.sh<span class="w"> </span>-f<span class="w"> </span>pdf<span class="w"> </span>-o<span class="w"> </span>/tmp/test.pdf<span class="w"> </span>/tmp/test.txt
 </code></pre></div>
 Normalement, le fichier est converti en pdf</p>
@@ -1676,50 +1627,55 @@ else {
     throw new \RuntimeException("Unable to remove '{$file}'");
   }
 }
--->
 
-<h3 id="historique-si-vous-utilisez-une-version-debian-13-trixie">Historique : Si vous utilisez une version debian &lt;13 (Trixie)<a class="headerlink" href="#historique-si-vous-utilisez-une-version-debian-13-trixie" title="Permanent link">&para;</a></h3>
-<p>Unoconv est disponible sous forme de paquet et installe LibreOffice. Il a besoin du paquet python packaging pour fonctionner</p>
-<div class="highlight"><pre><span></span><code>apt-get update 
-apt-install python3-packaging
-apt-get install unoconv
-</code></pre></div>
-<h3 id="historique-si-vous-utilisez-une-version-debian-12-bookworm">Historique : Si vous utilisez une version debian &gt; 12 (Bookworm)<a class="headerlink" href="#historique-si-vous-utilisez-une-version-debian-12-bookworm" title="Permanent link">&para;</a></h3>
-<p>Unoconv n'est plus maintenu dans Trixie (13) et va etre remplacé par unoserver, pas encore utilisé par CiviOffice. Vous devez donc l'installer séparément.  <br></p>
-<p>Il a besoin de LibreOffice et de python-packaging.  <br></p>
-<div class="highlight"><pre><span></span><code>apt-get update 
-apt-get install libreoffice 
-apt-get install python3-packaging
-</code></pre></div>
-<p>Il a aussi besoin de du connecteur python UNO qui s'installe normalement avec le paquet LibreOffice.  <br></p>
-<p>Pour rechercher si les librairies sont bien installées : </p>
-<div class="highlight"><pre><span></span><code>cd /tmp
-wget https://gist.githubusercontent.com/regebro/036da022dc7d5241a0ee97efdf1458eb/raw/1bc0655423d196acd79a5d9fa60d2baada8dd534/find_uno.py
-python3 find_uno.py
-</code></pre></div>
-<p>Retourne la liste des installations python avec les librairies LibreOffice installées.</p>
-<p>Pour installer unoconv dans /usr/bin</p>
-<div class="highlight"><pre><span></span><code>cd /usr/bin
-wget https://raw.githubusercontent.com/unoconv/unoconv/refs/heads/master/unoconv
-sudo chmod ugo+x unoconv
-</code></pre></div>
-<p>Modifier le unoconv qui est un script python pour ajouter la version de python à utiliser et remplacer la commande <em>distutils.version</em> (obsolète) par <em>packaging.version</em>.</p>
-<div class="highlight"><pre><span></span><code>nano /usr/bin/unoconv
-</code></pre></div>
-<p>Remplacer la ligne </p>
-<div class="highlight"><pre><span></span><code>#!/usr/bin/env python
-par 
-#!/usr/bin/env python3 (la version retournée plus haut par find_uno.py)
-</code></pre></div>
-<p>et</p>
-<div class="highlight"><pre><span></span><code>from distutils.version import LooseVersion
-par 
-from packaging.version import Version as LooseVersion
-</code></pre></div>
-<h3 id="pour-tester">Pour tester,<a class="headerlink" href="#pour-tester" title="Permanent link">&para;</a></h3>
-<p>Tapez <code>unoconv</code> qui retourne le message suivant : <br>
-<code>unoconv: you have to provide a filename or url as argument</code><br>
-<code>Try unoconv -h for more information.</code> <br></p>
+
+
+
+### Historique : Si vous utilisez une version debian > 12 (Bookworm)
+Unoconv n'est plus maintenu dans Trixie (13) et va etre remplacé par unoserver, pas encore utilisé par CiviOffice. Vous devez donc l'installer séparément.  <br>
+
+Il a besoin de LibreOffice et de python-packaging.  <br>
+
+
+    apt-get install python3-packaging
+
+Il a aussi besoin de du connecteur python UNO qui s'installe normalement avec le paquet LibreOffice.  <br>
+
+Pour rechercher si les librairies sont bien installées : 
+
+    cd /tmp
+    wget https://gist.githubusercontent.com/regebro/036da022dc7d5241a0ee97efdf1458eb/raw/1bc0655423d196acd79a5d9fa60d2baada8dd534/find_uno.py
+    python3 find_uno.py
+
+Retourne la liste des installations python avec les librairies LibreOffice installées.
+
+Pour installer unoconv dans /usr/bin
+
+    cd /usr/bin
+    wget https://raw.githubusercontent.com/unoconv/unoconv/refs/heads/master/unoconv
+    sudo chmod ugo+x unoconv
+
+Modifier le unoconv qui est un script python pour ajouter la version de python à utiliser et remplacer la commande *distutils.version* (obsolète) par *packaging.version*.
+
+    nano /usr/bin/unoconv
+
+Remplacer la ligne 
+
+    #!/usr/bin/env python
+    par 
+    #!/usr/bin/env python3 (la version retournée plus haut par find_uno.py)
+
+et
+
+    from distutils.version import LooseVersion
+    par 
+    from packaging.version import Version as LooseVersion
+
+### Pour tester, 
+Tapez ```unoconv``` qui retourne le message suivant : <br>
+```unoconv: you have to provide a filename or url as argument```<br>
+```Try unoconv -h for more information.``` <br>
+-->
 <h2 id="police-librebarcode39-regularttf">Police LibreBarcode39-Regular.ttf<a class="headerlink" href="#police-librebarcode39-regularttf" title="Permanent link">&para;</a></h2>
 <p>Elle sera utile pour imprimer des codes-barres. <br>
 Elle est téléchargeable depuis <a href="https://fonts.google.com/specimen/Libre+Barcode+39">Google Fonts</a>.</p>
